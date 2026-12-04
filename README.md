@@ -37,6 +37,13 @@ git clone https://github.com/tanzyyy-dev/angura-web-skill.git
 
 ## サンプルの確認
 
+- [GitHub Pages サンプル一覧](https://tanzyyy-dev.github.io/angura-web-skill/)
+- [夜間資料庫（2002）を探索する](https://tanzyyy-dev.github.io/angura-web-skill/examples/archive-2002/)
+
+GitHub Pages の公開後はブラウザから直接アクセスできます。
+
+### ローカルで確認する場合
+
 ~~~sh
 python -m http.server 8000
 ~~~
