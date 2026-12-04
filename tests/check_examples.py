@@ -4,7 +4,9 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [ROOT / "index.html", *sorted((ROOT / "examples").rglob("*.html"))]
+EXAMPLES = sorted((ROOT / "examples").rglob("*.html"))
+DEMOS = sorted((ROOT / "demos").rglob("*.html"))
+PAGES = [ROOT / "index.html", *EXAMPLES, *DEMOS]
 
 
 class Page(HTMLParser):
@@ -37,10 +39,14 @@ def main():
                 errors.append(f"{path.relative_to(ROOT)} -> {ref}")
             elif u.fragment and (target not in pages or unquote(u.fragment) not in pages[target].ids):
                 errors.append(f"missing anchor: {ref} in {path.relative_to(ROOT)}")
-    for path in PAGES[1:]:
+    for path in EXAMPLES:
         body = path.read_text(encoding="utf-8")
         if any(term in body for term in ("MISSION", "ソース表示", "SKILL.md", "正解経路")):
             errors.append(f"game or skill UI in {path.relative_to(ROOT)}")
+    lab = pages[(ROOT / 'demos/index.html').resolve()]
+    for i in range(1, 17):
+        if f't{i:02d}' not in lab.ids:
+            errors.append(f'missing technique demo: T{i:02d}')
     if errors:
         raise SystemExit("\n".join(errors))
     print(f"OK: {len(pages)} HTML pages")
