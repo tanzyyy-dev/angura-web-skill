@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>入口 - 夜間資料庫</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<h1>† 夜間資料庫 †</h1>
+<nav><a href="index.html">TOP</a><a href="log.html">過去ログ</a></nav>
+<main>
+<p style="text-align:center">あなたは 001284 人目の訪問者です（演出）</p>
+<h2>MISSION：月面観測メモを探せ</h2>
+<p>2002/11/09　倉庫を整理しました。表のリンクは過去ログだけです。</p>
+<p>管理人より：画面に見えない伝言も、記録には残してあります。</p>
+<!-- 管理人の伝言：古い倉庫は archive.html 。過去ログの2002/11/03も参照。 -->
+<button id="source" type="button" aria-expanded="false" aria-controls="source-output">ソース表示</button>
+<pre id="source-output" hidden></pre>
+</main>
+<footer>Since 2002 / 架空サイト・探索サンプル</footer>
+<script>
+const button = document.getElementById('source');
+const output = document.getElementById('source-output');
+const source = document.documentElement.outerHTML;
+button.addEventListener('click', () => {
+  output.hidden = !output.hidden;
+  button.setAttribute('aria-expanded', String(!output.hidden));
+  if (!output.hidden) output.textContent = '<!doctype html>\n' + source;
+});
+</script>
+</body>
+</html>
