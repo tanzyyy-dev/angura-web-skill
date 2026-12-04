@@ -1,9 +1,14 @@
-# サンプル
+# 再現サンプル
 
-[夜間資料庫（2002）](archive-2002/index.html) は T04、T06、T07、T11 を組み合わせた小規模な探索例です。
+[展示室](https://tanzyyy-dev.github.io/angura-web-skill/)から実物を閲覧できます。すべて架空のサイトです。
 
-リポジトリのルートで `python -m http.server 8000` を実行し、http://localhost:8000/examples/archive-2002/ を開きます。
+| サイト | 主な採用技法 |
+|---|---|
+| [零時の部屋](zero-room/index.html) | T01、T02、T05、T10、T16 |
+| [夜間資料庫](archive-2002/index.html) | T04、T05、T06、T08、T10、T11、T14 |
+| [夜更けBBS](bbs-2003/index.html) | T06、T10 |
+| [路地裏案内](link-1999/index.html) | T05、T10、T15 |
 
-ソース表示ボタンとブラウザのアドレス欄で探索可能です。ファイル取得の自動判定、ゲーム内の仮想アドレス欄、拡張子偽装解除などはゲーム本体の実装対象であり、このサンプルには含みません。
+この一覧は制作者向け。サイト内では技法を解説しません。資料は無害な自作文章です。BBSは読み取り専用。ゲームデータは同梱しません。
 
-[ステージデータ](archive-2002/stage.json) と [解答（ネタバレ注意）](archive-2002/solution.json) は形式の見本です。
+GitHub Pagesでは各サイトのURLを直接開けます。ローカルではリポジトリルートで python -m http.server 8000 を実行してください。

@@ -1,29 +1,14 @@
-# ゲーム連携データ仕様 v0.1
+# ゲーム連携（オプション・暫定 v0.1）
 
-Angura Search Test向けの暫定インターフェース。ゲーム実装を拘束するものではなく、互換性は未確認。UTF-8 JSON。ファイルは [stage.json](../examples/archive-2002/stage.json) と [solution.json](../examples/archive-2002/solution.json) を参照。
+Angura Search Test 用の設計メモ。通常の再現サイトの制作には不要。ゲーム側の実装は未確定であり、互換性は未検証。
 
-## stage.json
+再現サイトのHTML/CSS/自作ファイルを変更せず、ゲーム側でメタデータを付与する。
 
-| キー | 型 | 意味 |
-| --- | --- | --- |
-| schemaVersion | string | "0.1" |
-| id, title, era, difficulty | string | ステージ識別・表示用情報 |
-| entryPage | string | 初期ページID |
-| objective | object | itemId, description |
-| tools | string[] | link-highlight, view-source, file-inspect, rename-extension, archive-open, address-bar, memo から選択 |
-| pages | object[] | id, title, path, links |
-| items | object[] | id, name, pageId, kind |
+- stage.json: schemaVersion ("0.1"), id, title, era, difficulty, entryPage, objective (itemId, description), tools, pages, items
+- pages[]: id, title, path, links[] (to, label, kind: normal/hidden/source/virtual)
+- items[]: id, name, pageId, kind (text/image/archive/virtual-file)
+- solution.json: stageId, route (ページID配列), steps[] (pageId, techniqueId, clue, action, result, mobileAction, hints[3])
 
-pages[].links[] は to（ページID）、label（表示名）、kind（normal, hidden, source, virtual のいずれか）。hiddenはlink-highlight、sourceはview-source、virtualはaddress-barで発見可能とする。必要ツールを必ずtoolsに含める。pathはステージ内相対パスであり、外部URLは禁止。
+ツール候補：link-highlight, view-source, file-inspect, rename-extension, archive-open, address-bar, memo。ゲーム内の仮想操作のみを対象とする。採点・取得判定・ヒントUIはゲーム側で実装する。
 
-items[].kind は text, image, archive, virtual-file のいずれか。items[].pageId は入手場所。v0.1ではファイル解析、拡張子変更、パスワード判定、複数アイテムを前提とするロックはゲーム実装側の拡張が必要。対応がない場合は無条件で入手できるアイテムとリンク遷移だけを用いる。
-
-## solution.json（制作者用）
-
-stageId、route（entryPageから目標ページまでのID配列）、steps（pageId, techniqueId, clue, action, result, mobileAction, hints の配列）。hints は方向・操作・具体の3段階。正解を含むためゲームの通常UIに表示しない。
-
-GitHub Pagesで公開されるJSONやHTMLには真の秘匿性がない。競技の公平性をサーバーで保証する方式は本仕様の対象外。データ形式と採点は独立させる。
-
-## 検証
-
-tests/check_stage.py は同梱サンプルのID、リンク、パス、ツール、正解経路を静的に検査する。全ギミックの実ブラウザ動作や難易度を保証するものではない。
+公開クライアントのデータに秘匿性はない。公開競技の不正防止は別途設計する。サンプル展示室は純粋な再現例であり、ステージデータや解答を同梱しない。

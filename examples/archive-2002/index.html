@@ -1,28 +1,4 @@
 <!doctype html>
-<html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>入口 - 夜間資料庫</title><link rel="stylesheet" href="style.css"></head>
-<body>
-<h1>† 夜間資料庫 †</h1>
-<nav><a href="index.html">TOP</a><a href="log.html">過去ログ</a></nav>
-<main>
-<p style="text-align:center">あなたは 001284 人目の訪問者です（演出）</p>
-<h2>MISSION：月面観測メモを探せ</h2>
-<p>2002/11/09　倉庫を整理しました。表のリンクは過去ログだけです。</p>
-<p>管理人より：画面に見えない伝言も、記録には残してあります。</p>
-<!-- 管理人の伝言：古い倉庫は archive.html 。過去ログの2002/11/03も参照。 -->
-<button id="source" type="button" aria-expanded="false" aria-controls="source-output">ソース表示</button>
-<pre id="source-output" hidden></pre>
-</main>
-<footer>Since 2002 / 架空サイト・探索サンプル</footer>
-<script>
-const button = document.getElementById('source');
-const output = document.getElementById('source-output');
-const source = document.documentElement.outerHTML;
-button.addEventListener('click', () => {
-  output.hidden = !output.hidden;
-  button.setAttribute('aria-expanded', String(!output.hidden));
-  if (!output.hidden) output.textContent = '<!doctype html>\n' + source;
-});
-</script>
-</body>
-</html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>夜間資料庫</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>夜間資料庫 <small style="font-size:12px">NIGHT ARCHIVE</small></h1><nav><a href="index.html">TOP</a> | <a href="archive.html">書庫</a> | <a href="log.html">過去ログ</a> | <a href="links.html">LINK</a></nav><p>管理：朔　｜　開設 2000.08.06　｜　最終更新 2002.11.09</p><p class="tag">■ 自作テキスト、観測ノート、古い記録の置き場。</p><p>日付や場所の記憶違いがあればご一報を。転載する場合は出所を残して下さい。配布ファイルへの直接リンクは御遠慮願います。</p><h2>更新情報</h2><p><span class="new">[11/09]</span> 月面観測メモ追加。天候メモも同時に置きました。</p><p>[11/04] 旧版を整理。メモの見出しを統一。</p><p>[10/26] 零さんのところから駅前の記録を預かりました。</p><p>[09/18] 容量不足のため以前の資料の一部を別置きに。</p><h2>書庫について</h2><p>文章は原則としてテキストです。昔の配布名のままになっている物もあります。改訂版がある場合はそちらをどうぞ。</p><!-- 09/18 整理前の目録は old/catalog.html に残す。 --><hr><p><small>最終確認：2002/11/09　｜　カウンタ 018042</small></p>
+</body></html>
