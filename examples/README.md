@@ -4,11 +4,11 @@
 
 | サイト | 主な採用技法 |
 |---|---|
-| [零時の部屋](zero-room/index.html) | T01、T02、T05、T10、T16 |
-| [夜間資料庫](archive-2002/index.html) | T04、T05、T06、T08、T10、T11、T14 |
+| [零時の部屋](zero-room/index.html) | T01、T02、T04、T05、T10、T16 |
+| [夜間資料庫](archive-2002/index.html) | T04、T05、T06、T08、T10、T11 |
 | [夜更けBBS](bbs-2003/index.html) | T06、T10 |
 | [路地裏案内](link-1999/index.html) | T05、T10、T15 |
 
-この一覧は制作者向け。サイト内では技法を解説しません。資料は無害な自作文章です。BBSは読み取り専用。ゲームデータは同梱しません。
+制作・検証用の正解、報酬のリンクは [ANSWERS.md（ネタバレ）](../ANSWERS.md) を参照。サイト内では技法を解説しません。BBSは読み取り専用。ゲームデータは同梱しません。
 
 GitHub Pagesでは各サイトのURLを直接開けます。ローカルではリポジトリルートで python -m http.server 8000 を実行してください。

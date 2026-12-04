@@ -1,0 +1,61 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 tanzyyy-dev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>午前零時のホームページ</title>
+<style>
+/* 色と幅はここで調整。外部素材・スクリプト不要。 */
+:root{--bg:#090b12;--fg:#c5c5c5;--link:#9faeff;--accent:#dc8888;--line:#56586d;--paper:#111522}
+*{box-sizing:border-box}
+body{max-width:680px;margin:18px auto;padding:0 12px;background:var(--bg);color:var(--fg);font:15px/1.75 "MS PGothic",monospace;overflow-wrap:anywhere}
+a{color:var(--link)}a:visited{color:#c4a0d1}a:focus-visible{outline:2px solid #ffee88;outline-offset:3px}
+header{text-align:center;border-block:3px double var(--line);padding:20px 4px 12px}
+h1{color:var(--accent);font-size:clamp(1.5rem,5vw,2.1rem);letter-spacing:.12em;margin:0}
+h2{font-size:1.05rem;color:var(--accent);border-bottom:1px solid var(--line)}
+nav{border:1px solid var(--line);padding:4px;margin:12px 0;text-align:center}
+nav a{display:inline-block;padding:8px 12px}
+.counter{background:#151515;border:2px inset #777;color:#b7df9d;font:bold 20px monospace;letter-spacing:3px;padding:2px 5px}
+small{color:#aaa}dl{margin:8px 0}dt{color:var(--accent)}dd{margin:0 0 12px 1em}
+.notice{background:var(--paper);border:1px dashed var(--line);padding:8px}
+footer{border-top:1px dashed var(--line);margin:24px 0;padding-top:12px;text-align:center}
+</style>
+</head>
+<body>
+<header id="top">
+<h1>午前零時のホームページ</h1>
+<p>眠れない夜のための小さな個人サイト。</p>
+<p>あなたは <span class="counter">000001</span> 人目のお客様。<br><small>カウンターは固定の演出値です。</small></p>
+</header>
+<nav aria-label="メニュー"><a href="#news">更新履歴</a><a href="#diary">雑記</a><a href="#about">管理人</a></nav>
+<main>
+<section id="news"><h2>■ 更新履歴</h2><dl><dt>2001.11.17</dt><dd>ホームページ開設。</dd><dt>2001.11.24</dt><dd>雑記一件追加。</dd></dl></section>
+<section id="diary"><h2>■ 雑記</h2><p>夜の街を歩いていたら、遠くで電車の音がした。忘れないようにここへ書き留める。</p><p class="notice">この枠はお知らせや配布物の説明に使えます。</p></section>
+<section id="about"><h2>■ 管理人について</h2><p>名前：ななし<br>趣味：夜の散歩、文章を書くこと。</p><p>ここを自分の紹介文に置き換えて下さい。</p></section>
+</main>
+<footer><a href="#top">TOPへ</a><p><small>Since 2001 / 個人サイトの雛形 / MIT License</small></p></footer>
+</body>
+</html>
